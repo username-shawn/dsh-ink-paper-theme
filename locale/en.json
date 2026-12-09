@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ink and paper theme",
+    "description": "Replaces the interface palette with paper (light) and ink (dark), along with square corners and bundled open-source fonts; all three follow the selected theme with no separate switches. Ink and paper has its own page in the Settings navigation, where you can switch between the built-in theme and imported CSS variable themes. Light and dark still follow the built-in Appearance setting, and turning the plugin off restores the default palette, corners, and fonts. Fonts are loaded from this plugin only: Chivo Mono and Platypi (Latin), Noto Sans SC and Noto Serif SC (Chinese, GB2312 and Big5 level-1 subsets), all under the SIL Open Font License 1.1."
+  }
+}

@@ -1,0 +1,5 @@
+# 随包分发的 patch：安装后自动把插件插进 profile 的 boot graph。
+# 纯主题插件：不禁用任何官方插件，只把自己插进去。
+- insert:
+    - id: ink-paper-theme
+      name: "dsh-ink-paper-theme"

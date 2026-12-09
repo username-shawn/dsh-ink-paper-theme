@@ -1,0 +1,315 @@
+/* ============================================================================
+ * DSH 主题模板 —— 复制此文件，替换颜色值即可。
+ *
+ * ⚠️ 关于本文件里的颜色：下面这些值是「随手选的一组中性示例」，不是规范。
+ *    浅色偏暖米、深色偏冷灰蓝，只是因为这样一眼能看出两套确实不同。
+ *    **你的主题不需要照搬这个配色**。暖/冷、有彩色/无彩色都可以，
+ *    只要满足下面的硬性要求。
+ *
+ * 用法：
+ *   1. 把浅色块里的颜色换成你的设计稿颜色
+ *   2. 把深色块里的颜色换成你的深色版
+ *   3. 设置 › 墨与纸主题 › 导入主题，选这个文件
+ *   4. 看校验报告：阻断项（红色）必须清掉，警告项（黄色）自行判断
+ *
+ * 硬性要求（不满足则无法导入）：
+ *   · 浅色与深色两套都要有
+ *   · 两套变量集合必须完全一致（只在一侧定义会被另一侧顶替）
+ *   · 「核心」段的 9 个变量两套都要填
+ *   · 承载内容的表面必须是实色（≥90% 不透明）
+ *   · 主文字对页面底与面板底 ≥ 4.5:1
+ *
+ * 可以精简：本文件填了约 100 个变量，多于「必须」的最低要求。
+ *   · 只填【核心】9 个也能导入，界面会较素
+ *   · 标了【可选】的分组用不到可以整组删掉
+ *   · 删掉的变量会沿用 DSH 默认色；只有当你的配色与默认值差得远时才会明显
+ *
+ * 完整规范（含变量语义地图与按需区块）见 docs/THEME-SPEC.md
+ * ========================================================================== */
+
+
+/* ── 浅色 ───────────────────────────────────────────────────────────────── */
+:root {
+
+  /* 【必须】这 9 个：少一个无法导入 */
+  --dsw-alias-bg-base: #faf9f7;
+  --dsw-alias-bg-layer-1: #f3f1ed;
+  --dsw-alias-bg-layer-2: #ece9e3;
+  --dsw-alias-label-primary: #1f2933;
+  --dsw-alias-label-secondary: rgba(31, 41, 51, 0.82);
+  --dsw-alias-border-l1: rgba(31, 41, 51, 0.08);
+  --dsw-alias-border-l2: rgba(31, 41, 51, 0.16);
+  --dsw-alias-button-primary-fill: #1f2933;
+  --dsw-alias-label-on-color: #faf9f7;
+
+  /* 【建议】表面层级：越往下越深。承载内容 → 必须实色 */
+  --dsw-alias-bg-layer-3: #e3dfd8;
+  --dsw-alias-bg-overlay: #ece9e3;
+  --dsw-alias-bg-module-platform: #ece9e3;
+  --dsw-alias-bg-multi-select: #ece9e3;
+  --dsw-alias-bg-document-preview: #ece9e3;
+  --dsw-alias-card-fill: #faf9f7;
+  --dsw-alias-card-fill-hover: #f3f1ed;
+  --dsw-alias-card-tile-fill: #f3f1ed;
+  --dsw-alias-button-elevated-fill: #faf9f7;
+  --dsw-alias-button-floating-fill: #faf9f7;
+  --dsw-alias-button-floating-hover: #f3f1ed;
+  --dsw-alias-button-contrast-fill: #1f2933;
+  --dsw-alias-button-info-fill: #1a4cb0;
+  --dsw-alias-button-info-hover: #163f94;
+  --dsw-alias-markdown-code-block: #f3f1ed;
+  --dsw-alias-markdown-code-block-banner: #ece9e3;
+  --dsw-alias-markdown-inline-code: #f3f1ed;
+  --dsw-specific-menu: #faf9f7;
+  --dsw-specific-input-major: #faf9f7;
+  --dsw-specific-login-input: #faf9f7;
+  --dsw-specific-bubble: #faf9f7;
+  --dsw-specific-bubble-highlight: #ece9e3;
+  --dsw-specific-selector: #ece9e3;
+  --dsw-specific-tip: #ece9e3;
+  --dsw-specific-sidebar-fill: #faf9f7;
+
+  /* 【建议】文字层级：用 rgba 而不是预先混成实色，保证在任何底色上都成比例 */
+  --dsw-alias-label-tertiary: rgba(31, 41, 51, 0.74);
+  --dsw-alias-label-caption: rgba(31, 41, 51, 0.66);
+  --dsw-alias-label-dimmed: rgba(31, 41, 51, 0.36);
+  --dsw-alias-label-primary-foreground: #faf9f7;
+  --dsw-alias-label-primary-inverted: #faf9f7;
+  --dsw-alias-label-primary-dimmed: rgba(31, 41, 51, 0.82);
+  --dsw-alias-menu-icon: rgba(31, 41, 51, 0.82);
+
+  /* 【建议】信号色：浅色模式下要压暗，否则白底上看不清 */
+  --dsw-alias-state-error-primary: #a3271b;
+  --dsw-alias-state-error-secondary: #b8352a;
+  --dsw-alias-state-success-primary: #1d5f25;
+  --dsw-alias-state-success-secondary: #27712f;
+  --dsw-alias-state-warn-primary: #74500a;
+  --dsw-alias-state-warn-label: #74500a;
+  --dsw-alias-state-warn-secondary: #8a600c;
+  --dsw-alias-state-business-primary: #3c3a86;
+  --dsw-alias-state-done-primary: #1d5f25;
+  --dsw-alias-link: #1a4cb0;
+
+  /* 【可选】信号浅底：这些是叠在内容之上的洗色，可以有透明度。整组可删 */
+  --dsw-alias-state-business-tertiary: #e7e5f2;
+  --dsw-alias-state-success-tertiary: #e4eee5;
+  --dsw-alias-state-warn-tertiary: #f4ebdc;
+  --dsw-alias-bg-document-selection: rgba(26, 76, 176, 0.16);
+  --dsw-alias-code-diff-added: rgba(29, 95, 37, 0.12);
+  --dsw-alias-code-diff-deleted: rgba(163, 39, 27, 0.12);
+  --dsw-alias-file-diff-added-bg: #e9f2ea;
+  --dsw-alias-file-diff-deleted-bg: #f7e9e7;
+  --dsw-alias-json-tree-hover: #f3f1ed;
+  --dsw-alias-markdown-citation: rgba(31, 41, 51, 0.1);
+
+  /* 【建议】边框：层级越深越实 */
+  --dsw-alias-border-l3: rgba(31, 41, 51, 0.24);
+  --dsw-alias-border-l4: rgba(31, 41, 51, 0.38);
+  --dsw-alias-border-selected: rgba(31, 41, 51, 0.5);
+
+  /* 【可选】交互态：悬停/按下属于洗色，允许透明。整组可删，删了用宿主默认 */
+  --dsw-alias-interactive-bg-hover: rgba(31, 41, 51, 0.06);
+  --dsw-alias-interactive-bg-active: rgba(31, 41, 51, 0.12);
+  --dsw-alias-interactive-bg-hover-accent: rgba(60, 58, 134, 0.12);
+  --dsw-alias-interactive-bg-hover-danger: rgba(163, 39, 27, 0.1);
+  --dsw-alias-interactive-bg-hover-solid: #f3f1ed;
+  --dsw-alias-button-primary-hover: #2b3540;
+  --dsw-alias-button-primary-dimmed: rgba(31, 41, 51, 0.12);
+  --dsw-alias-button-ghost-active-fill: rgba(31, 41, 51, 0.07);
+  --dsw-alias-button-ghost-active-hover: rgba(31, 41, 51, 0.12);
+  --dsw-alias-button-ghost-active-border: rgba(31, 41, 51, 0.38);
+
+  /* 【可选】遮罩与骨架：整组可删 */
+  --dsw-alias-bg-skeleton: rgba(31, 41, 51, 0.07);
+  --dsw-alias-bg-mask-1: rgba(31, 41, 51, 0.24);
+  --dsw-alias-bg-mask-2: rgba(31, 41, 51, 0.12);
+  --dsw-alias-bg-mask-3: rgba(31, 41, 51, 0.48);
+  --dsw-alias-bg-mask-drop: rgba(250, 249, 247, 0.7);
+  --dsw-alias-bg-mask-photo: rgba(31, 41, 51, 0.88);
+
+  /* 【可选】反白表面：对话框/提示/悬停卡。整组可删 */
+  --dsw-alias-hovercard-bg: #1f2933;
+  --dsw-alias-hovercard-label-primary: #faf9f7;
+  --dsw-alias-hovercard-label-secondary: rgba(250, 249, 247, 0.78);
+  --dsw-alias-hovercard-label-tertiary: rgba(250, 249, 247, 0.64);
+  --dsw-alias-tooltip-bg: #1f2933;
+  --dsw-alias-tooltip-label: #faf9f7;
+  --dsw-alias-tooltip-key-bg: #2b3540;
+  --dsw-alias-toast-bg: #1f2933;
+  --dsw-alias-toast-label: #faf9f7;
+  --dsw-alias-toast-action: #a9c4f0;
+
+  /* 【建议】焦点环：非文字，门槛 3:1。键盘可访问性依赖它 */
+  --dsw-focus-ring-color: #3c6fd6;
+
+  /* 【可选】圆角 —— 不写就用墨与纸的方角（0/2/4px）。
+     想换成圆润风格就填，写多少就是多少。
+     圆角不分明暗，但必须两套都写（写成一样的值）。 */
+  --dsw-radius-xs: 4px;
+  --dsw-radius-sm: 8px;
+  --dsw-radius-md: 12px;
+  --dsw-radius-lg: 16px;
+  --dsw-radius-xl: 20px;
+  --dsw-radius-panel: 28px;
+
+  /* 【可选】字体 —— 不写就用随包的 Chivo Mono / Platypi / Noto。
+     值是 CSS 字体族列表或 font 简写。下面只列最常改的几个；
+     完整清单见规范 4.4 节。同样两套都要写。 */
+  --dsw-font-family: "Inter", "PingFang SC", sans-serif;
+  --ds-font-family-code: "JetBrains Mono", "Menlo", monospace;
+  --dsw-font-s-14: 400 14px / 22px "Inter", "PingFang SC", sans-serif;
+}
+
+
+/* ── 深色 ───────────────────────────────────────────────────────────────── */
+body[data-ds-dark-theme] {
+
+  /* 【必须】与浅色一一对应 —— 数量与变量名都要完全一致 */
+  --dsw-alias-bg-base: #16181c;
+  --dsw-alias-bg-layer-1: #1e2126;
+  --dsw-alias-bg-layer-2: #262a30;
+  --dsw-alias-label-primary: #eceef1;
+  --dsw-alias-label-secondary: rgba(236, 238, 241, 0.82);
+  --dsw-alias-border-l1: rgba(236, 238, 241, 0.08);
+  --dsw-alias-border-l2: rgba(236, 238, 241, 0.16);
+  --dsw-alias-button-primary-fill: #eceef1;
+  --dsw-alias-label-on-color: #16181c;
+
+  --dsw-alias-bg-layer-3: #2f343b;
+  --dsw-alias-bg-overlay: #262a30;
+  --dsw-alias-bg-module-platform: #262a30;
+  --dsw-alias-bg-multi-select: #262a30;
+  --dsw-alias-bg-document-preview: #1e2126;
+  --dsw-alias-card-fill: #1e2126;
+  --dsw-alias-card-fill-hover: #262a30;
+  --dsw-alias-card-tile-fill: #262a30;
+  --dsw-alias-button-elevated-fill: #262a30;
+  --dsw-alias-button-floating-fill: #262a30;
+  --dsw-alias-button-floating-hover: #2f343b;
+  --dsw-alias-button-contrast-fill: #eceef1;
+  --dsw-alias-button-info-fill: #8fa9e8;
+  --dsw-alias-button-info-hover: #a3b9ee;
+  --dsw-alias-markdown-code-block: #1e2126;
+  --dsw-alias-markdown-code-block-banner: #262a30;
+  --dsw-alias-markdown-inline-code: #262a30;
+  --dsw-specific-menu: #262a30;
+  --dsw-specific-input-major: #1e2126;
+  --dsw-specific-login-input: #1e2126;
+  --dsw-specific-bubble: #262a30;
+  --dsw-specific-bubble-highlight: #2f343b;
+  --dsw-specific-selector: #262a30;
+  --dsw-specific-tip: #262a30;
+  --dsw-specific-sidebar-fill: #16181c;
+
+  --dsw-alias-label-tertiary: rgba(236, 238, 241, 0.74);
+  --dsw-alias-label-caption: rgba(236, 238, 241, 0.62);
+  --dsw-alias-label-dimmed: rgba(236, 238, 241, 0.32);
+  --dsw-alias-label-primary-foreground: #16181c;
+  --dsw-alias-label-primary-inverted: #262a30;
+  --dsw-alias-label-primary-dimmed: rgba(236, 238, 241, 0.82);
+  --dsw-alias-menu-icon: rgba(236, 238, 241, 0.82);
+
+  /* 【建议】信号色：深色模式下要提亮，同一色相取更高明度 */
+  --dsw-alias-state-error-primary: #ef8b7f;
+  --dsw-alias-state-error-secondary: #f3a49a;
+  --dsw-alias-state-success-primary: #79b47f;
+  --dsw-alias-state-success-secondary: #8fc494;
+  --dsw-alias-state-warn-primary: #dda32a;
+  --dsw-alias-state-warn-label: #dda32a;
+  --dsw-alias-state-warn-secondary: #e7b654;
+  --dsw-alias-state-business-primary: #a5a2ea;
+  --dsw-alias-state-done-primary: #79b47f;
+  --dsw-alias-link: #8fa9e8;
+
+  --dsw-alias-state-business-tertiary: #2a2a3d;
+  --dsw-alias-state-success-tertiary: #1f2c22;
+  --dsw-alias-state-warn-tertiary: #2f2a1d;
+  --dsw-alias-bg-document-selection: rgba(143, 169, 232, 0.18);
+  --dsw-alias-code-diff-added: rgba(121, 180, 127, 0.14);
+  --dsw-alias-code-diff-deleted: rgba(239, 139, 127, 0.14);
+  --dsw-alias-file-diff-added-bg: #1c2a1f;
+  --dsw-alias-file-diff-deleted-bg: #2b1f1e;
+  --dsw-alias-json-tree-hover: #262a30;
+  --dsw-alias-markdown-citation: rgba(236, 238, 241, 0.1);
+
+  --dsw-alias-border-l3: rgba(236, 238, 241, 0.2);
+  --dsw-alias-border-l4: rgba(236, 238, 241, 0.3);
+  --dsw-alias-border-selected: rgba(236, 238, 241, 0.5);
+
+  --dsw-alias-interactive-bg-hover: rgba(236, 238, 241, 0.07);
+  --dsw-alias-interactive-bg-active: rgba(236, 238, 241, 0.12);
+  --dsw-alias-interactive-bg-hover-accent: rgba(165, 162, 234, 0.18);
+  --dsw-alias-interactive-bg-hover-danger: rgba(239, 139, 127, 0.14);
+  --dsw-alias-interactive-bg-hover-solid: #2f343b;
+  --dsw-alias-button-primary-hover: #dfe2e6;
+  --dsw-alias-button-primary-dimmed: rgba(236, 238, 241, 0.12);
+  --dsw-alias-button-ghost-active-fill: rgba(236, 238, 241, 0.08);
+  --dsw-alias-button-ghost-active-hover: rgba(236, 238, 241, 0.12);
+  --dsw-alias-button-ghost-active-border: rgba(236, 238, 241, 0.4);
+
+  --dsw-alias-bg-skeleton: rgba(236, 238, 241, 0.08);
+  --dsw-alias-bg-mask-1: rgba(0, 0, 0, 0.5);
+  --dsw-alias-bg-mask-2: rgba(0, 0, 0, 0.2);
+  --dsw-alias-bg-mask-3: rgba(0, 0, 0, 0.48);
+  --dsw-alias-bg-mask-drop: rgba(38, 42, 48, 0.7);
+  --dsw-alias-bg-mask-photo: rgba(0, 0, 0, 0.88);
+
+  --dsw-alias-hovercard-bg: #2f343b;
+  --dsw-alias-hovercard-label-primary: #eceef1;
+  --dsw-alias-hovercard-label-secondary: rgba(236, 238, 241, 0.78);
+  --dsw-alias-hovercard-label-tertiary: rgba(236, 238, 241, 0.64);
+  --dsw-alias-tooltip-bg: #eceef1;
+  --dsw-alias-tooltip-label: #16181c;
+  --dsw-alias-tooltip-key-bg: #dfe2e6;
+  --dsw-alias-toast-bg: #eceef1;
+  --dsw-alias-toast-label: #16181c;
+  --dsw-alias-toast-action: #1a4cb0;
+
+  --dsw-focus-ring-color: #7f9ee4;
+
+  /* 【可选】圆角：与浅色写一样的值 */
+  --dsw-radius-xs: 4px;
+  --dsw-radius-sm: 8px;
+  --dsw-radius-md: 12px;
+  --dsw-radius-lg: 16px;
+  --dsw-radius-xl: 20px;
+  --dsw-radius-panel: 28px;
+
+  /* 【可选】字体：与浅色写一样的值 */
+  --dsw-font-family: "Inter", "PingFang SC", sans-serif;
+  --ds-font-family-code: "JetBrains Mono", "Menlo", monospace;
+  --dsw-font-s-14: 400 14px / 22px "Inter", "PingFang SC", sans-serif;
+}
+
+
+/* ============================================================================
+ * 【可选】macOS 玻璃层：整段可删
+ *
+ * DSH 在 macOS 上把左栏画成「半透明 tint + 上下两层蓝紫 wash」的毛玻璃。
+ * 不填这 9 个的话，侧栏会保留宿主的半透明发蓝效果，与你的配色不一致。
+ * 想让左栏是实色（与右侧栏一致），照下面这样把 tint 压成不透明、wash 清零。
+ * ========================================================================== */
+
+body {
+  --dsw-specific-sidebar-tint: #faf9f7;
+  --dsw-specific-sidebar-wash-top: rgba(31, 41, 51, 0);
+  --dsw-specific-sidebar-wash-top-clear: rgba(31, 41, 51, 0);
+  --dsw-specific-sidebar-wash-bottom: rgba(31, 41, 51, 0);
+  --dsw-specific-sidebar-wash-bottom-clear: rgba(31, 41, 51, 0);
+  --dsw-specific-sidebar-glass-fill: #ece9e3;
+  --dsw-specific-sidebar-glass-hover: #e3dfd8;
+  --dsw-specific-sidebar-glass-collapsed-fill: #ece9e3;
+  --dsw-specific-sidebar-glass-collapsed-hover: #e3dfd8;
+}
+
+body[data-ds-dark-theme] {
+  --dsw-specific-sidebar-tint: #16181c;
+  --dsw-specific-sidebar-wash-top: rgba(236, 238, 241, 0);
+  --dsw-specific-sidebar-wash-top-clear: rgba(236, 238, 241, 0);
+  --dsw-specific-sidebar-wash-bottom: rgba(236, 238, 241, 0);
+  --dsw-specific-sidebar-wash-bottom-clear: rgba(236, 238, 241, 0);
+  --dsw-specific-sidebar-glass-fill: #262a30;
+  --dsw-specific-sidebar-glass-hover: #2f343b;
+  --dsw-specific-sidebar-glass-collapsed-fill: #262a30;
+  --dsw-specific-sidebar-glass-collapsed-hover: #2f343b;
+}
